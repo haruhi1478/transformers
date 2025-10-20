@@ -36,25 +36,7 @@ def init_processes(backend):
     run(backend)
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--local_rank", type=int, help="Local rank. Necessary for using the torch.distributed.launch utility."
-    )
-    parser.add_argument("--backend", type=str, default="nccl", choices=["nccl", "gloo"])
-    args = parser.parse_args()
 
-    init_processes(backend=args.backend)
-
-""""
-python-m torch.distributed.launch \
---nproc_per_node=2 --nnodes=2 --node_rank=0 \
-test_compile.py
-
-python3 -m torch.distributed.launch \
---nproc_per_node=2 --nnodes=2 --node_rank=1 \
---master_addr=104.171.200.62 --master_port=1234 \
-main.py \
 --backend=nccl --use_syn --batch_size=8192 --arch=resnet152
 
 
